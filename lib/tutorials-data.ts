@@ -63,17 +63,21 @@ export const tutorials: Tutorial[] = [
     {
         id: '9',
         slug: 'winning-a-robot-arm-nyc-hackathon',
-        title: 'Winning a Robot Arm at a Hackathon in NYC',
-        description: 'I went to a hackathon in NYC and won a robot arm.',
+        title: 'Winning a Robot Arm at the Viam Hackathon in NYC',
+        description: 'We won the Fine Motor Skills category at Viam\'s robot hackathon in NYC.',
         thumbnail: 'https://img.youtube.com/vi/UCYM9CmeGVk/maxresdefault.jpg',
         date: '2026-10-29',
-        tags: ['Hackathon', 'Robotics'],
+        tags: ['Hackathon', 'Robotics', 'Viam', 'Fine Motor Skills'],
         youtubeUrl: 'https://www.youtube.com/watch?v=UCYM9CmeGVk',
         readTime: '1 min watch',
         content: [
             {
-                heading: 'About this video',
-                body: `I went to a hackathon in NYC and ended up winning a robot arm. Here is the moment.`,
+                heading: 'The win',
+                body: `We went to Viam's robot hackathon in NYC and won the Fine Motor Skills category. The prize was a robot arm.`,
+            },
+            {
+                heading: 'What we built',
+                body: `A robot arcade. Anyone can play Jenga against a robot arm over the internet, from anywhere in the world. The arm finds a block, slides it out without knocking the tower over, and puts it back on top.`,
             },
         ],
     },
