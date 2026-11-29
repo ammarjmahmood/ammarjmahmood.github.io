@@ -54,7 +54,7 @@ const photos = [
 export function PhotoGallery() {
     const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
     const plugin = useRef(
-        Autoplay({ delay: 1000, stopOnInteraction: false })
+        Autoplay({ delay: 4000, stopOnInteraction: false, stopOnMouseEnter: true })
     )
 
     useEffect(() => {
@@ -100,8 +100,8 @@ export function PhotoGallery() {
     return (
         <>
             <section className="w-full">
-                <h2 className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                    Photo Gallery
+                <h2 className="mb-8 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight md:text-5xl">
+                    life
                 </h2>
 
                 <Carousel
@@ -114,7 +114,7 @@ export function PhotoGallery() {
                 >
                     <CarouselContent className="-ml-2 md:-ml-4">
                         {photos.map((photo, index) => (
-                            <CarouselItem key={index} className="pl-2 md:pl-4 basis-1/2 md:basis-1/3 lg:basis-1/4">
+                            <CarouselItem key={index} className="pl-2 md:pl-4 basis-[78%] sm:basis-1/2 lg:basis-1/3">
                                 <button
                                     onClick={() => openLightbox(index)}
                                     className="relative aspect-square w-full overflow-hidden rounded-lg bg-secondary/50 hover:scale-105 transition-transform duration-300 group"
@@ -123,7 +123,7 @@ export function PhotoGallery() {
                                         src={photo.src}
                                         alt={photo.alt}
                                         fill
-                                        sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                                        sizes="(max-width: 640px) 78vw, (max-width: 1024px) 50vw, 33vw"
                                         className="object-cover group-hover:opacity-90 transition-opacity"
                                     />
                                 </button>
