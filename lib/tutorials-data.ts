@@ -23,6 +23,120 @@ export interface TutorialSection {
 
 export const tutorials: Tutorial[] = [
     {
+        id: '7',
+        slug: 'rebot-pouring-water',
+        title: 'Seeed Studio reBot Pouring a Glass of Water',
+        description: 'Two reBot arms, one bottle, one glass.',
+        thumbnail: 'https://img.youtube.com/vi/eNTnlSjK7YY/maxresdefault.jpg',
+        date: '2026-11-23',
+        tags: ['Robotics', 'Imitation Learning', 'Seeed Studio', 'Bimanual'],
+        youtubeUrl: 'https://www.youtube.com/watch?v=eNTnlSjK7YY',
+        readTime: '1 min watch',
+        content: [
+            {
+                heading: 'About this video',
+                body: `Two Seeed Studio reBot arms working together to pick up a water bottle and pour it into a glass. The arms run a policy trained with imitation learning.`,
+            },
+        ],
+    },
+    {
+        id: '8',
+        slug: 'precision-teleoperation-phone',
+        title: 'Precision Teleoperation With a Mobile Phone',
+        description: 'Moving a robot arm by moving my phone.',
+        thumbnail: 'https://img.youtube.com/vi/iGLjXX86tPc/maxresdefault.jpg',
+        date: '2026-10-29',
+        tags: ['Robotics', 'Teleoperation', 'iPhone', 'Open Source'],
+        youtubeUrl: 'https://www.youtube.com/watch?v=iGLjXX86tPc',
+        readTime: '1 min watch',
+        content: [
+            {
+                heading: 'About this video',
+                body: `I move my phone and the arm follows. The iPhone app tracks its own pose, and the arm copies the change in pose using the mapping from TidyBot++.`,
+            },
+            {
+                heading: 'Where it came from',
+                body: `This is part of my open source contribution to Seeed Studio's reBot DevArm project.`,
+            },
+        ],
+    },
+    {
+        id: '9',
+        slug: 'winning-a-robot-arm-nyc-hackathon',
+        title: 'Winning a Robot Arm at the Viam Hackathon in NYC',
+        description: 'We won the Fine Motor Skills category at Viam\'s robot hackathon in NYC.',
+        thumbnail: 'https://img.youtube.com/vi/UCYM9CmeGVk/maxresdefault.jpg',
+        date: '2026-10-29',
+        tags: ['Hackathon', 'Robotics', 'Viam', 'Fine Motor Skills'],
+        youtubeUrl: 'https://www.youtube.com/watch?v=UCYM9CmeGVk',
+        readTime: '1 min watch',
+        content: [
+            {
+                heading: 'The win',
+                body: `We went to Viam's robot hackathon in NYC and won the Fine Motor Skills category. The prize was a robot arm.`,
+            },
+            {
+                heading: 'What we built',
+                body: `A robot arcade. Anyone can play Jenga against a robot arm over the internet, from anywhere in the world. The arm finds a block, slides it out without knocking the tower over, and puts it back on top.`,
+            },
+        ],
+    },
+    {
+        id: '11',
+        slug: 'training-humanoid-isaac-sim-part-2',
+        title: 'Train a Humanoid Robot, Part 2',
+        description: 'Part 2 of the humanoid series in Isaac Sim and Isaac Lab Arena.',
+        thumbnail: 'https://img.youtube.com/vi/oOokZlHhlwU/maxresdefault.jpg',
+        date: '2026-09-02',
+        tags: ['Robotics', 'Humanoid Robot', 'NVIDIA Isaac Sim', 'Isaac Lab', 'Simulation'],
+        youtubeUrl: 'https://www.youtube.com/watch?v=oOokZlHhlwU',
+        readTime: '1 min watch',
+        content: [
+            {
+                heading: 'About this video',
+                body: `Part 2 of the series on training a humanoid robot in Isaac Sim and Isaac Lab Arena. If you are new, start with Part 1 and come back.`,
+            },
+        ],
+    },
+    {
+        id: '12',
+        slug: 'arrc-video',
+        title: 'ARRC: Advanced Reasoning Robot Control',
+        description: 'The video for our ARRC paper.',
+        thumbnail: 'https://img.youtube.com/vi/h_YzgUlAXH4/maxresdefault.jpg',
+        date: '2025-12-15',
+        tags: ['Robotics', 'Research', 'Retrieval Augmented Generation'],
+        youtubeUrl: 'https://www.youtube.com/watch?v=h_YzgUlAXH4',
+        readTime: '1 min watch',
+        content: [
+            {
+                heading: 'About this video',
+                body: `The video for our paper on knowledge driven autonomous manipulation using retrieval augmented generation. The robot pulls in what it needs to know and uses it to decide how to move.`,
+            },
+            {
+                heading: 'Read the paper',
+                body: `arxiv.org/abs/2510.05547`,
+            },
+        ],
+    },
+    {
+        id: '15',
+        slug: 'bramhacks-offline-navigation',
+        title: 'Offline Navigation for Space Robots, BramHacks 2025',
+        description: 'Our BramHacks 2025 project that won the SpaceStory Award.',
+        thumbnail: 'https://img.youtube.com/vi/WyOEDoJD8ZI/maxresdefault.jpg',
+        date: '2025-11-05',
+        tags: ['Hackathon', 'Robotics', 'IMU', 'Navigation'],
+        youtubeUrl: 'https://www.youtube.com/watch?v=WyOEDoJD8ZI',
+        readTime: '1 min watch',
+        content: [
+            {
+                heading: 'About this video',
+                body: `Our BramHacks 2025 project, which won the SpaceStory Award. It is a navigation system that works offline using an IMU, built for robots in space.`,
+            },
+        ],
+    },
+    {
         id: '5',
         slug: 'training-humanoid-isaac-sim',
         title: 'Train a Humanoid Robot, Start to Finish — Isaac Sim/Lab Series',
@@ -185,7 +299,7 @@ Future improvements include expanding the gesture vocabulary, implementing bilat
         thumbnail: '/gallery/hackedroomba-new.png',
         date: '2023-12-04',
         tags: ['Robotics', 'Arduino', 'ESP32', 'Autonomous Navigation', 'Embedded Systems'],
-        youtubeUrl: '',
+        youtubeUrl: 'https://www.youtube.com/watch?v=P0KMOoaPBrk',
         readTime: '18 min read',
         instructablesUrl: 'https://www.instructables.com/How-to-Make-an-Autonomous-Robot-for-Under-30',
         content: [
