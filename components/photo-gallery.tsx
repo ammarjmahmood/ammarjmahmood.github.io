@@ -10,17 +10,19 @@ import {
     CarouselItem,
     CarouselNext,
     CarouselPrevious,
+    type CarouselApi,
 } from "@/components/ui/carousel"
 
 const photos = [
     { src: '/gallery/iias-spacesuit-design.webp', alt: 'IVA Spacesuit Training' },
+    { src: '/gallery/iias-hypoxia.webp', alt: 'Hypoxia Chamber Training' },
     { src: '/gallery/iias-flight-mooney.webp', alt: 'Astronaut Training Flight, Mooney N231TF' },
+    { src: '/gallery/iias-suborbital-sim.webp', alt: 'Suborbital Flight Simulator' },
+    { src: '/gallery/iias-aerobatic.webp', alt: 'Aerobatic Flight Training' },
+    { src: '/gallery/iias-possum-training.webp', alt: 'POSSUM Training' },
+    { src: '/gallery/iias-spacesuit.webp', alt: 'Spacesuit Training at Florida Tech' },
     { src: '/gallery/iias-ast501-certificate.webp', alt: 'AST 501 Fundamentals of Astronautics Certificate' },
     { src: '/gallery/iias-diploma.webp', alt: 'IIAS Diploma and Pin' },
-    { src: '/gallery/iias-hypoxia.webp', alt: 'Hypoxia Chamber Training' },
-    { src: '/gallery/iias-suborbital-sim.webp', alt: 'Suborbital Flight Simulator' },
-    { src: '/gallery/iias-possum-training.webp', alt: 'POSSUM Training' },
-    { src: '/gallery/iias-aerobatic.webp', alt: 'Aerobatic Flight Training' },
     { src: '/gallery/bramhacks.webp', alt: 'BramHacks Event' },
     { src: '/gallery/Google Hackathon.webp', alt: 'Google Hackathon' },
     { src: '/gallery/googlehackathon2.webp', alt: 'Google Hackathon Team' },
@@ -53,13 +55,39 @@ const photos = [
 
 export function PhotoGallery() {
     const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+    const [api, setApi] = useState<CarouselApi>();
+    const sectionRef = useRef<HTMLElement>(null);
+    const started = useRef(false);
     const plugin = useRef(
-        Autoplay({ delay: 4000, stopOnInteraction: false, stopOnMouseEnter: true })
+        Autoplay({ delay: 4000, stopOnInteraction: false, stopOnMouseEnter: true, playOnInit: false })
     )
 
     useEffect(() => {
+        const section = sectionRef.current;
+        if (!api || !section) return;
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    if (!started.current) {
+                        api.scrollTo(0, true);
+                        started.current = true;
+                    }
+                    plugin.current.play();
+                } else {
+                    plugin.current.stop();
+                }
+            },
+            { threshold: 0.4 }
+        );
+
+        observer.observe(section);
+        return () => observer.disconnect();
+    }, [api]);
+
+    useEffect(() => {
         const handleVisibilityChange = () => {
-            if (document.visibilityState === 'visible') {
+            if (document.visibilityState === 'visible' && plugin.current.isPlaying()) {
                 plugin.current.reset();
             }
         };
@@ -99,13 +127,14 @@ export function PhotoGallery() {
 
     return (
         <>
-            <section className="w-full">
-                <h2 className="mb-8 font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight md:text-5xl">
+            <section ref={sectionRef} className="w-full">
+                <h2 className="mb-8 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight md:text-4xl">
                     life
                 </h2>
 
                 <Carousel
                     plugins={[plugin.current as any]}
+                    setApi={setApi}
                     className="w-full"
                     opts={{
                         align: "start",
