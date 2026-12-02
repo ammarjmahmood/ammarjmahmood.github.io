@@ -18,7 +18,7 @@ import { HeroChip } from "@/components/hero-chip"
 import { NetworkBackground } from "@/components/network-background"
 import { projects, type ProjectType } from "@/lib/projects-data"
 
-const headingClass = "font-[family-name:var(--font-display)] text-4xl font-semibold tracking-tight md:text-5xl"
+const headingClass = "font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight md:text-4xl"
 
 const socials = [
   { label: 'GitHub', href: 'https://github.com/ammarjmahmood', Icon: GithubIcon },
@@ -78,10 +78,10 @@ export default function HomePage() {
 
           <div className="flex flex-col-reverse items-start gap-8 md:flex-row md:items-center md:justify-between">
             <div>
-              <p className="fade-up mb-4 text-xs font-medium uppercase tracking-[0.25em] text-muted-foreground md:text-sm" style={{ '--d': '0ms' } as React.CSSProperties}>
+              <p className="fade-up mb-3 text-xs font-medium uppercase tracking-[0.25em] text-muted-foreground" style={{ '--d': '0ms' } as React.CSSProperties}>
                 robotics, space and flight
               </p>
-              <h1 className="fade-up font-[family-name:var(--font-display)] text-6xl font-bold leading-[0.95] tracking-tight md:text-8xl" style={{ '--d': '100ms' } as React.CSSProperties}>
+              <h1 className="fade-up font-[family-name:var(--font-display)] text-5xl font-bold leading-[0.95] tracking-tight md:text-6xl" style={{ '--d': '100ms' } as React.CSSProperties}>
                 ammar j
                 <br />
                 <span className="bg-gradient-to-r from-foreground via-foreground/70 to-foreground/40 bg-clip-text text-transparent">mahmood</span>
@@ -94,7 +94,7 @@ export default function HomePage() {
                 alt="Ammar J Mahmood"
                 width={176}
                 height={176}
-                className="relative h-28 w-28 rounded-full border-4 border-background object-cover object-top md:h-44 md:w-44 dark:hidden"
+                className="relative h-28 w-28 rounded-full border-4 border-background object-cover object-top md:h-36 md:w-36 dark:hidden"
                 priority
               />
               <Image
@@ -102,17 +102,17 @@ export default function HomePage() {
                 alt="Ammar J Mahmood in an IVA spacesuit"
                 width={176}
                 height={176}
-                className="relative hidden h-28 w-28 rounded-full border-4 border-background object-cover md:h-44 md:w-44 dark:block"
+                className="relative hidden h-28 w-28 rounded-full border-4 border-background object-cover md:h-36 md:w-36 dark:block"
                 priority
               />
             </div>
           </div>
 
-          <p className="fade-up mt-10 text-xl md:mt-14 md:text-2xl" style={{ '--d': '300ms' } as React.CSSProperties}>
+          <p className="fade-up mt-8 text-lg md:mt-10 md:text-xl" style={{ '--d': '300ms' } as React.CSSProperties}>
             mechatronics engineer
           </p>
 
-          <ul className="mt-10 space-y-4 text-[17px] leading-8 md:space-y-5 md:text-xl md:leading-10">
+          <ul className="mt-8 space-y-3 text-[15px] leading-7 md:space-y-4 md:text-[17px] md:leading-8">
             {[
               <>
                 currently → founded and lead autonomous robotic charging @{' '}
@@ -182,9 +182,11 @@ export default function HomePage() {
 
         <section id="about" className="max-w-2xl scroll-mt-8 pt-24 md:pt-32">
           <h2 className={`${headingClass} mb-8`}>about</h2>
-          <div className="space-y-6 text-lg leading-9 text-foreground/80 md:text-xl md:leading-10">
+          <div className="space-y-5 text-base leading-8 text-foreground/80 md:text-lg md:leading-9">
             <p>
-              at 13, i was building <HeroChip tone="sky" wrap>websites for local businesses</HeroChip>.
+              at 13, i was building <HeroChip tone="sky" wrap>websites for local businesses</HeroChip>,{' '}
+              <HeroChip tone="orange">cardboard robots</HeroChip> and{' '}
+              <HeroChip tone="emerald">lego robotics</HeroChip>.
             </p>
             <p>
               at 15, i was building <HeroChip tone="emerald">home servers</HeroChip>,{' '}
