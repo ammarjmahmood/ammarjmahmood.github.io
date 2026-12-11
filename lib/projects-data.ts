@@ -273,6 +273,38 @@ On the arm side, a 200 Hz MIT mode driver runs with gravity feedforward, and inv
             results: `The integration is listed in the reBot DevArm community contributions and was tested end to end on a B601 RS arm with an iPhone 16 Pro Max.`
         }
     },
+    {
+        id: 'gz-sim-ecmscope',
+        slug: 'gazebo-gz-sim-ecmscope-altimeter-test',
+        title: 'Gazebo gz-sim Open Source Contribution: EcmScope in the Altimeter Test',
+        shortDescription: 'A merged pull request to the Gazebo simulator (gz-sim) that rewrites the altimeter system test to read the entity component manager directly with EcmScope.',
+        fullDescription: `gz-sim is the simulator at the center of Gazebo, the open source robotics simulation project. My pull request, number 4263, refactors the altimeter system test as part of a larger test cleanup tracked in issue 4178, and it was merged into the main branch.
+
+The old test used a relay system that recorded the altimeter's pose and velocity on every simulation step. The new test replaces it with EcmScope: it runs the server, then reads the entity component manager directly. It checks the pose and velocity after the first step, after 100 steps and after 1100 steps, instead of recording them on every step.`,
+        thumbnail: '/gz-sim-thumbnail.webp',
+        thumbnailAlignment: 'center',
+        detailImages: ['/gz-sim-thumbnail.webp'],
+        type: ['Software'],
+        tags: ['Open Source', 'Gazebo', 'gz-sim', 'C++', 'Simulation', 'Testing', 'Robotics'],
+        date: '2026',
+        githubUrl: 'https://github.com/gazebosim/gz-sim/pull/4263',
+        learnMoreUrl: 'https://github.com/gazebosim/gz-sim',
+        technicalStack: ['C++', 'Gazebo', 'gz-sim', 'Entity Component Manager'],
+        role: 'Open Source Contributor',
+        duration: '2026',
+        scope: 'Test Refactor + Simulation Tooling',
+        achievements: [
+            'Pull request 4263 merged into gazebosim/gz-sim.',
+            'Replaced the relay system in the altimeter test with EcmScope and direct reads of the entity component manager.',
+            'Checks pose and velocity after the first step, after 100 steps and after 1100 steps instead of on every step.',
+            'One file changed, 68 lines added and 53 removed, across 4 commits.'
+        ],
+        sections: {
+            overview: `Part of a test refactor in Gazebo's gz-sim, tracked in issue 4178. The goal is simpler tests that read simulation state directly instead of recording it through a relay system.`,
+            softwareArchitecture: `The test now runs the server and then reads the entity component manager through EcmScope. It samples the altimeter's pose and velocity at three points: after the first step, after 100 steps and after 1100 steps.`,
+            results: `The pull request was reviewed and merged into the main branch of gazebosim/gz-sim.`
+        }
+    },
 {
         id: 'kiwi-fr5-mujoco',
         slug: 'kiwi-fr5-mujoco-simulation',

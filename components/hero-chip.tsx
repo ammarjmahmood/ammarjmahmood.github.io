@@ -24,9 +24,11 @@ export function HeroChip({ tone, href, wrap, children }: HeroChipProps) {
     const base = `${flow} rounded-md px-1.5 py-0.5 ${color}`;
 
     if (href) {
+        const external = href.startsWith('http');
         return (
             <a
                 href={href}
+                {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 className={`${base} ring-1 ring-foreground/25 transition-opacity hover:opacity-70`}
             >
                 {children}
