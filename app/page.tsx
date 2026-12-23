@@ -36,7 +36,7 @@ const upNext = { show: false, role: 'engineering', company: 'tesla', when: 'Jan 
 const experience = [
   ...(upNext.show ? [{ org: upNext.company, role: upNext.role, when: upNext.when }] : []),
   { org: 'Autodesk', role: 'AI Lab Intern', when: 'Jan to Sep 2026' },
-  { org: 'Kiwi Charge', role: 'Robotics and Machine Learning Engineer', when: 'Oct 2025 to present' },
+  { org: 'Kiwi Charge', role: 'Founding Engineer, sensors, perception, robotics and self driving', when: 'Oct 2025 to present' },
   { org: 'ELIXER Labs', role: 'Robotics Research Lead', when: '' },
 ]
 
@@ -115,9 +115,9 @@ export default function HomePage() {
           <ul className="mt-8 space-y-3 text-[15px] leading-7 md:space-y-4 md:text-[17px] md:leading-8">
             {[
               <>
-                currently → founded and lead autonomous robotic charging @{' '}
+                currently → founding engineer @{' '}
                 <HeroChip tone="emerald" href="/projects/kiwi-charge/">kiwi charge</HeroChip>
-                {' '}for nacs, ccs and wireless charging, deploying across north america
+                {' '}on sensors, perception, robotics and self driving for nacs, ccs and wireless charging, deploying across north america
               </>,
               upNext.show && (
                 <>

@@ -378,7 +378,7 @@ This work was presented at a Clean Energy Zone showcase at Toronto Metropolitan 
         tags: ['EV Charging', 'Autonomous Robot', 'NACS', 'CCS', 'Wireless Charging', 'CAD', 'End Effector', 'Depth Perception', 'Force Control', 'PID', 'Mobile App', 'Startup'],
         date: '2025',
         technicalStack: ['SolidWorks', 'ROS', 'Python', 'Computer Vision', 'Stereo Depth Cameras', 'Inverse Kinematics', 'Force/Torque Sensing', 'PID Control', 'iOS/Android', '3D Printing', 'CNC Machining'],
-        role: 'Robotics & Mechanical Engineer',
+        role: 'Founding Engineer',
         duration: '2025',
         scope: 'Mechanical Design + Autonomous Navigation + Connector Engineering + Mobile App',
         relatedProjects: ['30', '17'],
