@@ -147,7 +147,7 @@ export default function HomePage() {
               <>
                 open source →{' '}
                 <HeroChip tone="sky" href="/projects/rebot-devarm-teleoperation/">seeed studio</HeroChip>,{' '}
-                <HeroChip href="https://github.com/gazebosim/gz-sim/pull/4263">gazebo</HeroChip>, <HeroChip>dimensional</HeroChip>
+                <HeroChip href="/projects/gazebo-gz-sim-contributions/">gazebo</HeroChip>, <HeroChip>dimensional</HeroChip>
               </>,
             ].filter(Boolean).map((item, i) => (
               <li key={i} className="flex gap-3">
