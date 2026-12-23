@@ -36,7 +36,7 @@ const upNext = { show: false, role: 'engineering', company: 'tesla', when: 'Jan 
 const experience = [
   ...(upNext.show ? [{ org: upNext.company, role: upNext.role, when: upNext.when }] : []),
   { org: 'Autodesk', role: 'AI Lab Intern', when: 'Jan to Sep 2026' },
-  { org: 'Kiwi Charge', role: 'Founding Engineer, sensors, perception, robotics and self driving', when: 'Oct 2025 to present' },
+  { org: 'Kiwi Charge', role: 'Founding Engineer, sensors, perception, robotics and self driving', when: 'Nov 2024 to present' },
   { org: 'ELIXER Labs', role: 'Robotics Research Lead', when: '' },
 ]
 
