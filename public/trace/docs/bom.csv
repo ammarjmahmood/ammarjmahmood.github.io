@@ -1,0 +1,25 @@
+ID,Qty,Unit,Item,Supplier,Part,Unit_USD,Line_USD,Status,Source,Fit or purchasing check
+C1,2,each,USB camera with cable,Adafruit,5733,6.95,13.90,Candidate,https://www.adafruit.com/product/5733,Test close focus and simultaneous capture before designing enclosures
+P1,2,each,MPRLS absolute pressure breakout,Adafruit,3965,29.95,59.90,Candidate,https://www.adafruit.com/product/3965,Separate buses for fixed addresses and fit 2.5 mm ports
+P2,1,each,Raspberry Pi Pico H,Adafruit,5525,5.00,5.00,Candidate,https://www.adafruit.com/product/5525,Optional independent pressure telemetry
+P3,1,each,USB A to Micro B data cable,Adafruit,592,2.95,2.95,Candidate,https://www.adafruit.com/product/592,For Pico H
+P4,1,pack,Female jumper wires,Adafruit,266,3.95,3.95,Candidate,https://www.adafruit.com/product/266,Bench connection only with headers installed
+V1,1,kit,Hand vacuum pump with gauge,Harbor Freight,63391,25.99,25.99,Candidate,https://www.harborfreight.com/brake-bleeder-and-vacuum-pump-kit-63391.html,Dedicate a new clean unit to dry bench testing with an independent vacuum limiter
+V2,2,m,Silicone tubing 3 mm ID,Adafruit,4661,2.50,5.00,Candidate,https://www.adafruit.com/product/4661,Test for collapse and leaks. Separate reducers needed for sensors and pump
+M1,1,trial kit,Dragon Skin 20 silicone,Reynolds Advanced Materials,Dragon Skin 20 trial,39.30,39.30,Candidate,https://www.reynoldsam.com/dragon-skin-20,Membrane coupon stock. Determine thickness and sealing before molding
+M2,1,2 lb bag,Poly-Fil Poly Pellets,Michaels,D332586S,25.99,25.99,Candidate,https://www.michaels.com/product/polyfil-poly-pellets-weighted-stuffing-beads-2lb-D332586S,Screen grain size on a coupon before any retention test
+F1,1,system,Six-axis transducer plus Net Box and matched cable and power,ATI,Mini45 with Net F/T,,,Quote,https://www.ati-ia.com/products/ft/ft_models.aspx?id=Mini45,Choose calibration and verify combined load envelope and both adapter drawings
+V3,2,each,Retaining filter and backing,,,,,Specify,,Select after measuring smallest particles and checking flow
+V4,2,each,Manual isolation valve,,,,,Specify,,Vacuum rated to selected working range
+V5,2,each,Manual vent with dust filter,,,,,Specify,,One vent per pad downstream of isolation
+V6,1,set,Manifold and tees and adapters and vacuum limiter,,,,,Specify,,Fit pump hose and ports after measuring actual parts
+M3,2,each,Sealed pouch and retaining frame,,,,,Fabricate,,Prototype one size at a time with loose side folds and protected edges
+H1,1,set,Input handles and yoke or wrist plate,TRACE,H1-H3 or R2,,,Fabricate,,Verify bolt pattern and lead routing
+H2,1,each,Slotted output bridge,TRACE,B1,,,Fabricate,,Redesign around actual F1 including locating features
+H3,2,each,Sliding shoe,TRACE,charge_L/R_shoe,,,Fabricate,,Use the lock variants only for smaller pouches
+H4,4,sets,Shoe locking screw and washer,,,,,Specify,,Resolve thread engagement and load retention
+H5,1,set,Mounting fasteners and dowels,,,,,Specify,,Use vendor hardware drawings at both sensing interfaces
+H6,1,set,Side rail and two camera housings plus bench stand,TRACE,V1_rail and external_camera,,,Fabricate,,Resolve lens position and physical locks on measured hardware
+H7,1,set,Independent catch and inert fixture,,,,,Specify,,Select for object geometry and qualified load
+D1,1,set,Host with disk USB ports and dedicated Ethernet plus cable,,,,,Reuse,,Confirm USB bandwidth and Net Box power separately
+D2,1,set,Reference instruments and fiducials,,,,,Specify,,Independent force angle travel and time reference

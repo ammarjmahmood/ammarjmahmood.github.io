@@ -1,6 +1,6 @@
 # TRACE 04  /  Reusable granular pads for force capture
 
-[Explore the interactive model](https://www.ammarjmahmood.me/trace/) or [download the hardware archive](https://www.ammarjmahmood.me/trace/TRACE-04-hardware.zip). The archive includes parametric Python source, STEP studies, selected STL mockups, geometric checks and a force data utility. This is a CAD concept with illustrative force data. No live sensor integration, recording firmware, robot commands or charging functions are included.
+[Explore the interactive model](https://www.ammarjmahmood.me/trace/) or [download the hardware archive](https://www.ammarjmahmood.me/trace/TRACE-04-hardware.zip). The archive includes parametric Python source, STEP studies, selected STL mockups, geometric checks and a force data utility. This is a CAD concept with illustrative force data. A separate [recorder](recording.md) supports two USB cameras and a dedicated Net F/T sensor. No robot commands or charging functions are included.
 
 ## How it works
 
@@ -83,7 +83,7 @@ python3 software/wrench.py example.csv transformed.csv --r-mm 0 -105 190.5 --rot
 python3 -B software/test_wrench.py
 ```
 
-### Acquisition interfaces to implement
+### Acquisition targets beyond the bench recorder
 
 1. Record force, torque, tool pose and joint angles with source timestamps. Check synchronization between the sensor, robot and cameras.
 2. In handheld mode, confirm a vendor-supported independent sensor reader, power and calibration before removing any controller dependency. Use a separate compatible transducer and reader if required. For the first prototype, keep all data capture on a host computer.
@@ -103,4 +103,4 @@ python3 -B software/test_wrench.py
 * cad/motion.py checks the object and fixture at 24 key and 12 twin-pin poses from the two study STEP files. See cad/motion_checks.json. These sampled clearances do not establish continuous collision freedom, robot reach or contact physics.
 * cad/verification.json records solid volumes, bounding boxes, assembly round trips and the interference list. The script checks nominal geometry for 20 configurations including matching blocks, at nominal lens poses. It ignores shared faces and overlaps below 0.001 mm³. It does not verify unloaded gaps during a sweep, mesh manufacture, camera trim limits, structure, fatigue, robot reach or vehicle clearances.
 * Regenerate inside a fresh directory with `build123d-python /path/to/cad/trace.py` using build123d 0.13.0. Run the motion script from the same output directory.
-* To run the interactive page from the portfolio repository, serve public/ over HTTP and open /trace/. The viewer reads geometry.bin, a gzip-compressed copy of the generated mesh.json. Rebuild it with `gzip -n -c mesh.json > geometry.bin` after changing the geometry. The static viewer includes Three.js 0.170.0 and OrbitControls. See licenses.txt for third-party notices.
+* To run the interactive page from the full repository, serve its root over HTTP. The viewer reads geometry.bin, a gzip-compressed copy of the generated mesh.json. Rebuild it with `gzip -n -c mesh.json > geometry.bin` after changing the geometry. The static viewer includes Three.js 0.170.0 and OrbitControls. See licenses.txt for third-party notices.

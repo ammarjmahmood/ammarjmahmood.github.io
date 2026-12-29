@@ -1,0 +1,1 @@
+run_id,tool_id,fixture,fill_left_g,fill_right_g,pressure_left_kPa_abs,pressure_right_kPa_abs,dwell_s,axial_load_N,torque_Nm,slip_mm,drift_deg,pressure_loss_kPa,skew_ms,catch_contact,decision,notes

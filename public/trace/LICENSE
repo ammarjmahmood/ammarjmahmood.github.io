@@ -1,0 +1,22 @@
+TRACE • Copyright 2026 Ammar Mahmood
+Source https://github.com/ammarjmahmood/TRACE
+
+Hardware design and related design data including cad/ (including the
+parametric CAD scripts), geometry.bin, parts.csv, docs/bom.csv and the
+pneumatic and wiring schematics are Covered Source under CERN-OHL-P-2.0.
+See LICENSES/CERN-OHL-P-2.0.txt.
+
+Original software including software/, scripts/, tests/, the website
+implementation and build tools is licensed under the MIT License.
+See LICENSES/MIT.txt.
+
+Original documentation, website text, CAD renders and videos are licensed
+under CC BY 4.0. See LICENSES/CC-BY-4.0.txt.
+Attribution: TRACE by Ammar Mahmood, https://github.com/ammarjmahmood/TRACE
+
+Third-party software and fonts retain their original terms. See licenses.txt
+for Three.js including OrbitControls and Noto Sans notices. Third-party
+linked products, references and trademarks are outside these grants.
+
+These materials are distributed without warranty. This is an untested
+hardware design study. See the applicable license texts for full terms.

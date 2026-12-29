@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<link rel="icon" href="/icon.png">
+<link rel="icon" href="media/shot0.webp">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Explore TRACE in 3D. Mold granular pads around a tool, seat and turn a key, and compare force and torque during insertion.">
 <meta property="og:image" content="https://www.ammarjmahmood.me/trace/media/hero.png">
@@ -95,7 +95,7 @@ footer{padding:48px 0}footer p+p{margin-top:16px}
 </style>
 <header id="top">
 <h1>TRACE — An Adaptive Grip for Force Capture</h1>
-<div class="credit"><p><a href="/#projects">Ammar J Mahmood</a></p><p>Handheld and robot-mounted · Design study</p></div>
+<div class="credit"><p><a href="https://www.ammarjmahmood.me/#projects">Ammar J Mahmood</a></p><p>Handheld and robot-mounted · Design study</p></div>
 <nav aria-label="Project resources">
 <a href="#custom"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Soft pads</a>
 <a href="#hardware"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>3D model</a>
@@ -196,10 +196,12 @@ footer{padding:48px 0}footer p+p{margin-top:16px}
 </section>
 <section id="files">
 <h2>Code and CAD</h2>
-<p><a download="TRACE-04-hardware.zip" id="pack" href="TRACE-04-hardware.zip">Download the hardware files</a> for the ten configurations, both mounts and the bench camera. The ZIP includes the STEP assemblies, motion checks and mockup meshes, parametric model, parts list and Python wrench utility.</p>
-<p><a download="TRACE-guide.md" href="README.md">Design and calibration guide</a> · <a download="TRACE-parts.csv" href="parts.csv">Parts list</a> · <a download="TRACE-checks.json" href="cad/verification.json">Model checks</a></p>
+<p><a href="https://github.com/ammarjmahmood/TRACE">GitHub repository</a> · <a href="https://github.com/ammarjmahmood/TRACE/blob/main/docs/assembly.md">Assembly guide</a> · <a href="https://github.com/ammarjmahmood/TRACE/blob/main/docs/recording.md">Two-camera recorder</a></p>
+<figure><img src="docs/schematic.svg" alt="Vacuum branches, pressure sensors, cameras and host connections" loading="lazy"><figcaption>Each pad has its own vent and isolation valve. The dashed pressure logging circuit is a proposal.</figcaption></figure>
+<p><a download="TRACE-04-hardware.zip" id="pack" href="TRACE-04-hardware.zip">Download the hardware files</a> for the ten configurations, both mounts and the bench camera. The ZIP includes STEP and STL files, parametric CAD, checks, wiring and assembly notes, the BOM and a Python recorder. Nine priced items total US$181.98. The sensor system, fabrication and other items still need quotes.</p>
+<p><a download="TRACE-guide.md" href="docs/design.md">Design and calibration guide</a> · <a download="TRACE-parts.csv" href="docs/bom.csv">Bill of materials</a> · <a download="TRACE-checks.json" href="cad/verification.json">Model checks</a></p>
 </section>
 </main>
-<footer><div><p>TRACE 04 is a mechanical design study for force capture. The models use <a href="https://build123d.readthedocs.io/">build123d</a> and the browser viewer uses <a href="https://threejs.org/">Three.js</a>. Project page inspired by <a href="https://olga.hronk.ca/">OLGA</a>.</p><p><a href="/projects/trace/">Back to the portfolio</a> · <a href="#top">Back to the top</a> · <a download="licenses.txt" href="licenses.txt">Software and font licenses</a></p></div></footer>
+<footer><div><p>TRACE 04 is a mechanical design study for force capture. The models use <a href="https://build123d.readthedocs.io/">build123d</a> and the browser viewer uses <a href="https://threejs.org/">Three.js</a>. Project page inspired by <a href="https://olga.hronk.ca/">OLGA</a>.</p><p><a href="https://www.ammarjmahmood.me/projects/trace/">Back to the portfolio</a> · <a href="#top">Back to the top</a> · <a download="licenses.txt" href="licenses.txt">Third-party notices</a> · <a href="https://github.com/ammarjmahmood/TRACE/blob/main/LICENSE">Project licenses</a></p></div></footer>
 
 <script type="module" src="app.js"></script></html>
