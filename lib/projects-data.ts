@@ -337,6 +337,38 @@ On the arm side, a 200 Hz MIT mode driver runs with gravity feedforward, and inv
             results: `The integration is listed in the reBot DevArm community contributions and was tested end to end on a B601 RS arm with an iPhone 16 Pro Max.`
         }
     },
+    {
+        id: 'gz-sim-contributions',
+        slug: 'gazebo-gz-sim-contributions',
+        title: 'Gazebo gz-sim Open Source Contributions',
+        shortDescription: 'Three merged pull requests to the Gazebo simulator (gz-sim): two test refactors that read the entity component manager directly with EcmScope, and a fix for the nightly docker build.',
+        fullDescription: `gz-sim is the simulator at the center of Gazebo, the open source robotics simulation project. I have three merged pull requests there.
+
+Two are part of a test cleanup tracked in issue 4178. They replace relay systems in the tests with EcmScope, so each test runs the server and then reads the entity component manager directly. The third is a bug fix: the nightly docker image build was failing on every push to main because a script still used apt-key, which is no longer supported.`,
+        thumbnail: '/gz-sim-thumbnail.webp',
+        thumbnailAlignment: 'center',
+        detailImages: ['/gz-sim-thumbnail.webp'],
+        type: ['Software'],
+        tags: ['Open Source', 'Gazebo', 'gz-sim', 'C++', 'Simulation', 'Testing', 'Docker', 'Robotics'],
+        date: '2026',
+        githubUrl: 'https://github.com/gazebosim/gz-sim/pulls?q=is%3Apr+author%3Aammarjmahmood+is%3Amerged',
+        learnMoreUrl: 'https://github.com/gazebosim/gz-sim',
+        technicalStack: ['C++', 'Gazebo', 'gz-sim', 'Entity Component Manager', 'Docker'],
+        role: 'Open Source Contributor',
+        duration: '2026',
+        scope: 'Test Refactors + CI Fixes',
+        achievements: [
+            'Pull request 4381 merged: Fix the nightly docker build, replace apt-key with a signed-by keyring.',
+            'Pull request 4275 merged: Use EcmScope in imu and performer_detector tests.',
+            'Pull request 4263 merged: Use EcmScope in altimeter test.',
+            'Replaced relay systems in three tests with EcmScope and direct reads of the entity component manager.'
+        ],
+        sections: {
+            overview: `Contributions to Gazebo's gz-sim, the simulator at the heart of the Gazebo project. The test refactors are part of issue 4178, which aims for simpler tests that read simulation state directly instead of recording it through relay systems.`,
+            softwareArchitecture: `In the refactored tests, the server runs first and the test then reads the entity component manager through EcmScope. This covers the altimeter test, the ModelFalling test of the imu system and the HandlesRemovedParentModel test of the performer detector.`,
+            results: `All three pull requests were reviewed and merged into the main branch of gazebosim/gz-sim. The docker fix unblocked the nightly image build workflow, which had been failing on every push to main.`
+        }
+    },
 {
         id: 'kiwi-fr5-mujoco',
         slug: 'kiwi-fr5-mujoco-simulation',
