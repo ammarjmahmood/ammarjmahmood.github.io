@@ -67,6 +67,7 @@ export default function HomePage() {
           <nav aria-label="Page sections" className="flex items-center gap-5 text-sm text-muted-foreground">
             <a href="#life" className="transition-colors hover:text-foreground">life</a>
             <a href="#projects" className="transition-colors hover:text-foreground">projects</a>
+            <a href="/open-source/" className="transition-colors hover:text-foreground">open source</a>
             <a href="#more" className="transition-colors hover:text-foreground">more</a>
           </nav>
         </header>
@@ -145,9 +146,12 @@ export default function HomePage() {
                 <HeroChip>gazebo</HeroChip>
               </>,
               <>
-                open source →{' '}
+                open source contributor → prs to{' '}
+                <HeroChip tone="sky" href="/projects/gazebo-gz-sim-contributions/">gazebo</HeroChip>,{' '}
                 <HeroChip tone="sky" href="/projects/rebot-devarm-teleoperation/">seeed studio</HeroChip>,{' '}
-                <HeroChip href="/projects/gazebo-gz-sim-contributions/">gazebo</HeroChip>, <HeroChip>dimensional</HeroChip>
+                <HeroChip tone="sky" href="/open-source/#open">mujoco</HeroChip>,{' '}
+                <HeroChip tone="sky" href="/open-source/#open">dimensional</HeroChip> and{' '}
+                <HeroChip href="/open-source/">see all</HeroChip>
               </>,
             ].filter(Boolean).map((item, i) => (
               <li key={i} className="flex gap-3">
@@ -263,6 +267,9 @@ export default function HomePage() {
                 className="underline underline-offset-4 transition-colors hover:text-foreground"
               >
                 resume
+              </a>
+              <a href="/open-source/" className="underline underline-offset-4 transition-colors hover:text-foreground">
+                open source
               </a>
               <a href="/blog/" className="underline underline-offset-4 transition-colors hover:text-foreground">
                 blog and tutorials
