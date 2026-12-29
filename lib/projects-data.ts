@@ -133,6 +133,44 @@ To validate trajectories and inspect contact alignment in detail, the exact same
         }
     },
     {
+        id: '41',
+        slug: 'open-tinypod',
+        title: 'Open-tinyPod — iPod-Style Case for Apple Watch',
+        shortDescription: 'An open source, parametric case that puts an Apple Watch in a classic iPod shape. The scroll wheel is designed to turn the Digital Crown through a printed TPU belt, with no electronics, screws or glue.',
+        fullDescription: `Open-tinyPod is a 3D-printable case that turns an Apple Watch into a pocket-sized, iPod-style player. Turning the front wheel drives a small gear, a shaft and a flexible TPU belt that wraps around the watch's Digital Crown.
+
+The belt-drive version has seven parts: six in PETG and one TPU belt. It comes in three sizes, for the Series 9 45 mm and the Series 10 42 mm and 46 mm.
+
+It is a work in progress. The parts have been checked for collisions in CAD, but the design has not been confirmed by a test print yet.`,
+        thumbnail: '/open-tinypod-thumbnail.webp',
+        thumbnailAlignment: 'center',
+        detailImages: [
+            '/open-tinypod-thumbnail.webp',
+            '/open-tinypod-drive.webp',
+            '/open-tinypod-rear.webp',
+            '/open-tinypod-parts.webp',
+        ],
+        type: ['Mechanical'],
+        tags: ['3D Printing', 'CadQuery', 'Parametric CAD', 'Apple Watch', 'Open Source', 'PETG', 'TPU', 'Product Design'],
+        date: '2026',
+        githubUrl: 'https://github.com/ammarjmahmood/open-tinypod',
+        technicalStack: ['CadQuery', 'Python', '3D Printing', 'PETG', 'TPU'],
+        role: 'Mechanical Designer',
+        duration: '2026',
+        scope: 'Parametric CAD + Automated Interference Checks',
+        relatedProjects: ['39'],
+        achievements: [
+            'Designed, not test printed yet',
+            'Reduced the drive to one gear mesh and one belt, with seven parts in total.',
+            'Generated three watch sizes from one CadQuery script, with automated collision checks between the parts.',
+        ],
+        sections: {
+            overview: `The case holds the watch upside down so its Digital Crown lines up with the drive on the left side. A cutout in the back leaves room for the magnetic charger.`,
+            mechanicalDesign: `A 24-tooth face gear on the back of the scroll wheel turns a 9-tooth pinion. The pinion sits on a horizontal shaft that runs through the center post to a belt pulley, and the belt loops from the pulley onto the crown. The two shells snap together, and the parts are designed to print without supports.`,
+            results: `The CadQuery source, STL files and STEP assemblies are on GitHub under the MIT license. The next step is a test print to check the fit and the feel of the wheel.`
+        }
+    },
+    {
         id: '39',
         slug: 'ridge-airtag-wallet-3dprint',
         title: '3D-Printed Ridge-Style Wallet — AirTag, Hidden Keyfob & PETG Money Clip',

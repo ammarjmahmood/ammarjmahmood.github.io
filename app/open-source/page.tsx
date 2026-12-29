@@ -73,6 +73,7 @@ const mine: { name: string; href: string; what: string }[] = [
     { name: 'TRACE', href: '/trace/', what: 'An adaptive grip, with the CAD to download.' },
     { name: 'reBot phone teleop', href: 'https://github.com/ammarjmahmood/rebot-phone-teleop', what: 'Drive a robot arm with your phone or a Quest.' },
     { name: 'Isaac Sim autosave', href: '/projects/isaacsim-autosave/', what: 'Saves your scene so a crash does not eat your work.' },
+    { name: 'Open-tinyPod', href: '/projects/open-tinypod/', what: 'An Apple Watch case with an iPod style scroll wheel. Designed, not test printed yet.' },
     { name: 'AirTag wallet', href: '/projects/ridge-airtag-wallet-3dprint/', what: 'A slim wallet you can print yourself.' },
 ];
 
