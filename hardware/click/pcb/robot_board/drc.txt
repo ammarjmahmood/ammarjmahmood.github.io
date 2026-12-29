@@ -1,0 +1,10 @@
+** Drc report for /home/user/ammarjmahmood.github.io/hardware/click/pcb/robot_board/robot_board.kicad_pcb **
+** Created on 2026-12-29 03:08:25 **
+
+** Found 0 DRC violations **
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **

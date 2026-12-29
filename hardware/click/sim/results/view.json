@@ -1,0 +1,46 @@
+{
+ "S": {
+  "mono": {
+   "sees_between_the_fingers": 1.0
+  }
+ },
+ "L": {
+  "tilt_degrees": 38.9,
+  "depth": {
+   "sees_between_the_fingers": 0.954,
+   "distance_to_fingertips_mm": 134,
+   "widest_angle_needed_degrees": 19.5
+  },
+  "mono": {
+   "sees_between_the_fingers": 1.0,
+   "distance_to_fingertips_mm": 129,
+   "widest_angle_needed_degrees": 23.2
+  }
+ },
+ "M": {
+  "tilt_degrees": 40.8,
+  "depth": {
+   "sees_between_the_fingers": 0.949,
+   "distance_to_fingertips_mm": 106,
+   "widest_angle_needed_degrees": 19.7
+  },
+  "mono": {
+   "sees_between_the_fingers": 1.0,
+   "distance_to_fingertips_mm": 102,
+   "widest_angle_needed_degrees": 25.2
+  }
+ },
+ "TWIN": {
+  "tilt_degrees": 42.6,
+  "depth": {
+   "sees_between_the_fingers": 0.983,
+   "distance_to_fingertips_mm": 165,
+   "widest_angle_needed_degrees": 15.7
+  },
+  "mono": {
+   "sees_between_the_fingers": 1.0,
+   "distance_to_fingertips_mm": 161,
+   "widest_angle_needed_degrees": 18.5
+  }
+ }
+}

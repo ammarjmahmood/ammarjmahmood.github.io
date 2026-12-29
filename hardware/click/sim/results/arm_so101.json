@@ -1,0 +1,16 @@
+{
+ "arm": "so101",
+ "size": "S",
+ "tool_kg": 0.11,
+ "click_kg": 0.05,
+ "swap_seconds": 5.42,
+ "whole_trip_seconds": 8.02,
+ "ik_error_mm": 0.001,
+ "peak_torque_share": {
+  "shoulder_pan": 0.078,
+  "shoulder_lift": 0.218,
+  "elbow_flex": 0.18,
+  "wrist_flex": 0.044,
+  "wrist_roll": 0.0
+ }
+}

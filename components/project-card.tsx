@@ -16,7 +16,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
     const [isHovered, setIsHovered] = useState(false);
 
     return (
-        <Link href={`/projects/${project.slug}`}>
+        <Link href={project.pageUrl ?? `/projects/${project.slug}`}>
             <Card
                 className="group overflow-hidden cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-[1.02]"
                 onMouseEnter={() => setIsHovered(true)}

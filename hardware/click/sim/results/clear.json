@@ -1,0 +1,11 @@
+{
+ "so101": {
+  "closest_camera_gets_to_the_arm_mm": 7.0
+ },
+ "rebot": {
+  "closest_camera_gets_to_the_arm_mm": 54.1
+ },
+ "ur5e": {
+  "closest_camera_gets_to_the_arm_mm": 49.5
+ }
+}

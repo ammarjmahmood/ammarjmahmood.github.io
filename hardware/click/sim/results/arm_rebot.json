@@ -1,0 +1,17 @@
+{
+ "arm": "rebot",
+ "size": "M",
+ "tool_kg": 0.6,
+ "click_kg": 0.65,
+ "swap_seconds": 5.42,
+ "whole_trip_seconds": 8.02,
+ "ik_error_mm": 0.001,
+ "peak_torque_share": {
+  "joint1": 0.062,
+  "joint2": 0.391,
+  "joint3": 0.253,
+  "joint4": 0.073,
+  "joint5": 0.026,
+  "joint6": 0.0
+ }
+}

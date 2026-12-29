@@ -1,0 +1,4 @@
+Ref,Val,Package,PosX,PosY,Rot,Side
+"C1","10u 25V","C_1206_3216Metric",20.000000,-24.300000,0.000000,bottom
+"J1","TOOL CABLE","ServoWires_3",20.000000,-15.400000,180.000000,top
+"P1","6 GOLD PADS","LandingPads_Ring6",20.000000,-20.000000,0.000000,top

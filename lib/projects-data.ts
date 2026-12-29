@@ -18,6 +18,7 @@ export interface Project {
     githubUrl?: string;
     liveUrl?: string;
     learnMoreUrl?: string;
+    pageUrl?: string;
     isPrivate?: boolean;
     achievements?: string[];
     technicalStack: string[];
@@ -37,6 +38,31 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+    {
+        id: '40',
+        slug: 'click-tool-changer',
+        title: 'CLICK',
+        shortDescription: 'Automatic tool changer that lets robot arms swap grippers and screwdrivers, with cameras that always stay on. Three sizes, from the SO 101 up to cobots, plus a twin head for conveyors.',
+        fullDescription: `CLICK lets a robot arm change its own hand. One half stays on the arm and the other half goes on every tool, so the arm can drive to a stand, drop a gripper and pick up a screwdriver. Power and data connect at the same time. A depth camera and a mono camera stay on the arm half, so every tool can see what it is doing.
+
+There are three sizes, for the SO 101, the Seeed Studio reBot and cobots like the UR5e. CLICK Twin carries two tools at once and flips between them in under a second for mixed parts on a moving conveyor.
+
+It is designed and simulated, not built yet.`,
+        thumbnail: '/click/hero.webp',
+        thumbnailAlignment: 'center',
+        pageUrl: '/click/',
+        detailImages: ['/click/hero.webp', '/click/sizes.webp', '/click/boards.webp', '/click/twin.webp'],
+        type: ['Mechanical', 'Electrical', 'Software'],
+        tags: ['Robotics', 'Tool Changer', 'End Effector', 'PCB Design', 'KiCad', 'CAD', 'MuJoCo', 'Simulation', 'SO 101', 'reBot', 'UR5e'],
+        date: '2026',
+        githubUrl: 'https://github.com/ammarjmahmood/ammarjmahmood.github.io/tree/main/hardware/click',
+        technicalStack: ['build123d', 'KiCad', 'Python', 'MuJoCo', 'Blender', 'ESP32 S3', 'CAN'],
+        role: 'Designer',
+        duration: '2026',
+        scope: 'Mechanical design, circuit boards and simulation',
+        relatedProjects: ['38', '10'],
+        achievements: ['Designed and simulated'],
+    },
     {
         id: 'trace',
         slug: 'trace',

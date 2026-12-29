@@ -1,0 +1,481 @@
+{
+ "assumed": {
+  "reach_along_belt_m": 0.8,
+  "pick_seconds": 0.55,
+  "place_seconds": 1.05,
+  "swap_seconds": {
+   "CLICK": 5.1,
+   "CLICK Twin": 0.8,
+   "One fixed tool": null
+  },
+  "belt_m_s": 0.15
+ },
+ "rate": [
+  {
+   "kind": "CLICK",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 5.8,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 0.5649,
+   "swaps_per_minute": 2.53
+  },
+  {
+   "kind": "CLICK",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 9.7,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 0.573,
+   "swaps_per_minute": 4.15
+  },
+  {
+   "kind": "CLICK",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 13.7,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 0.5636,
+   "swaps_per_minute": 5.53
+  },
+  {
+   "kind": "CLICK",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 17.7,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 0.5531,
+   "swaps_per_minute": 6.28
+  },
+  {
+   "kind": "CLICK",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 21.8,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 0.5508,
+   "swaps_per_minute": 6.51
+  },
+  {
+   "kind": "CLICK",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 25.8,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 0.5421,
+   "swaps_per_minute": 6.47
+  },
+  {
+   "kind": "CLICK",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 29.8,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 0.5365,
+   "swaps_per_minute": 6.22
+  },
+  {
+   "kind": "CLICK",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 33.8,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 0.5256,
+   "swaps_per_minute": 5.86
+  },
+  {
+   "kind": "CLICK",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 37.8,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 0.5473,
+   "swaps_per_minute": 5.08
+  },
+  {
+   "kind": "CLICK Twin",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 5.8,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 1.0,
+   "swaps_per_minute": 2.53
+  },
+  {
+   "kind": "CLICK Twin",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 9.7,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 1.0,
+   "swaps_per_minute": 4.15
+  },
+  {
+   "kind": "CLICK Twin",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 13.7,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 1.0,
+   "swaps_per_minute": 5.83
+  },
+  {
+   "kind": "CLICK Twin",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 17.7,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 1.0,
+   "swaps_per_minute": 7.55
+  },
+  {
+   "kind": "CLICK Twin",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 21.8,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 1.0,
+   "swaps_per_minute": 9.08
+  },
+  {
+   "kind": "CLICK Twin",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 25.8,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 1.0,
+   "swaps_per_minute": 10.75
+  },
+  {
+   "kind": "CLICK Twin",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 29.8,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 0.9996,
+   "swaps_per_minute": 12.57
+  },
+  {
+   "kind": "CLICK Twin",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 33.8,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 0.9871,
+   "swaps_per_minute": 14.4
+  },
+  {
+   "kind": "CLICK Twin",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 37.8,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 0.935,
+   "swaps_per_minute": 15.29
+  },
+  {
+   "kind": "One fixed tool",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 5.8,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 0.6881,
+   "swaps_per_minute": 0.0
+  },
+  {
+   "kind": "One fixed tool",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 9.7,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 0.7014,
+   "swaps_per_minute": 0.0
+  },
+  {
+   "kind": "One fixed tool",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 13.7,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 0.6986,
+   "swaps_per_minute": 0.0
+  },
+  {
+   "kind": "One fixed tool",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 17.7,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 0.6959,
+   "swaps_per_minute": 0.0
+  },
+  {
+   "kind": "One fixed tool",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 21.8,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 0.7084,
+   "swaps_per_minute": 0.0
+  },
+  {
+   "kind": "One fixed tool",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 25.8,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 0.7053,
+   "swaps_per_minute": 0.0
+  },
+  {
+   "kind": "One fixed tool",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 29.8,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 0.6983,
+   "swaps_per_minute": 0.0
+  },
+  {
+   "kind": "One fixed tool",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 33.8,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 0.6942,
+   "swaps_per_minute": 0.0
+  },
+  {
+   "kind": "One fixed tool",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 37.8,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 0.6895,
+   "swaps_per_minute": 0.0
+  }
+ ],
+ "batch": [
+  {
+   "kind": "CLICK",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 25.8,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 0.5421,
+   "swaps_per_minute": 6.47
+  },
+  {
+   "kind": "CLICK",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 25.8,
+   "share_b": 0.3,
+   "batch": 5,
+   "picked": 0.8957,
+   "swaps_per_minute": 2.17
+  },
+  {
+   "kind": "CLICK",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 25.8,
+   "share_b": 0.3,
+   "batch": 10,
+   "picked": 0.955,
+   "swaps_per_minute": 1.1
+  },
+  {
+   "kind": "CLICK",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 25.8,
+   "share_b": 0.3,
+   "batch": 25,
+   "picked": 0.984,
+   "swaps_per_minute": 0.41
+  },
+  {
+   "kind": "CLICK",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 25.8,
+   "share_b": 0.3,
+   "batch": 50,
+   "picked": 0.9916,
+   "swaps_per_minute": 0.22
+  },
+  {
+   "kind": "CLICK",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 25.8,
+   "share_b": 0.3,
+   "batch": 100,
+   "picked": 0.9952,
+   "swaps_per_minute": 0.12
+  },
+  {
+   "kind": "CLICK",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 25.8,
+   "share_b": 0.3,
+   "batch": 200,
+   "picked": 0.9973,
+   "swaps_per_minute": 0.07
+  },
+  {
+   "kind": "CLICK Twin",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 25.8,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 1.0,
+   "swaps_per_minute": 10.75
+  },
+  {
+   "kind": "CLICK Twin",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 25.8,
+   "share_b": 0.3,
+   "batch": 5,
+   "picked": 1.0,
+   "swaps_per_minute": 2.17
+  },
+  {
+   "kind": "CLICK Twin",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 25.8,
+   "share_b": 0.3,
+   "batch": 10,
+   "picked": 1.0,
+   "swaps_per_minute": 1.1
+  },
+  {
+   "kind": "CLICK Twin",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 25.8,
+   "share_b": 0.3,
+   "batch": 25,
+   "picked": 1.0,
+   "swaps_per_minute": 0.41
+  },
+  {
+   "kind": "CLICK Twin",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 25.8,
+   "share_b": 0.3,
+   "batch": 50,
+   "picked": 1.0,
+   "swaps_per_minute": 0.22
+  },
+  {
+   "kind": "CLICK Twin",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 25.8,
+   "share_b": 0.3,
+   "batch": 100,
+   "picked": 1.0,
+   "swaps_per_minute": 0.12
+  },
+  {
+   "kind": "CLICK Twin",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 25.8,
+   "share_b": 0.3,
+   "batch": 200,
+   "picked": 1.0,
+   "swaps_per_minute": 0.07
+  },
+  {
+   "kind": "One fixed tool",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 25.8,
+   "share_b": 0.3,
+   "batch": 1,
+   "picked": 0.7053,
+   "swaps_per_minute": 0.0
+  },
+  {
+   "kind": "One fixed tool",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 25.8,
+   "share_b": 0.3,
+   "batch": 5,
+   "picked": 0.7097,
+   "swaps_per_minute": 0.0
+  },
+  {
+   "kind": "One fixed tool",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 25.8,
+   "share_b": 0.3,
+   "batch": 10,
+   "picked": 0.6934,
+   "swaps_per_minute": 0.0
+  },
+  {
+   "kind": "One fixed tool",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 25.8,
+   "share_b": 0.3,
+   "batch": 25,
+   "picked": 0.7138,
+   "swaps_per_minute": 0.0
+  },
+  {
+   "kind": "One fixed tool",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 25.8,
+   "share_b": 0.3,
+   "batch": 50,
+   "picked": 0.7566,
+   "swaps_per_minute": 0.0
+  },
+  {
+   "kind": "One fixed tool",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 25.8,
+   "share_b": 0.3,
+   "batch": 100,
+   "picked": 0.7077,
+   "swaps_per_minute": 0.0
+  },
+  {
+   "kind": "One fixed tool",
+   "belt_m_s": 0.15,
+   "parts_per_minute": 25.8,
+   "share_b": 0.3,
+   "batch": 200,
+   "picked": 0.6885,
+   "swaps_per_minute": 0.0
+  }
+ ],
+ "timing": [
+  {
+   "path": "FAST pin straight to the tool",
+   "delay_ms": 0.030000000000000002,
+   "blur_or_miss_mm": {
+    "0.1": 0.003,
+    "0.25": 0.008,
+    "0.5": 0.015,
+    "1.0": 0.03
+   }
+  },
+  {
+   "path": "CAN message",
+   "delay_ms": 1.0,
+   "blur_or_miss_mm": {
+    "0.1": 0.1,
+    "0.25": 0.25,
+    "0.5": 0.5,
+    "1.0": 1.0
+   }
+  },
+  {
+   "path": "Wi Fi message",
+   "delay_ms": 20.0,
+   "blur_or_miss_mm": {
+    "0.1": 2.0,
+    "0.25": 5.0,
+    "0.5": 10.0,
+    "1.0": 20.0
+   }
+  }
+ ]
+}
