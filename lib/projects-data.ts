@@ -147,8 +147,8 @@ It is a work in progress. The parts have been checked for collisions in CAD, but
         detailImages: [
             '/open-tinypod-thumbnail.webp',
             '/open-tinypod-drive.webp',
+            '/open-tinypod-exploded.webp',
             '/open-tinypod-rear.webp',
-            '/open-tinypod-parts.webp',
         ],
         type: ['Mechanical'],
         tags: ['3D Printing', 'CadQuery', 'Parametric CAD', 'Apple Watch', 'Open Source', 'PETG', 'TPU', 'Product Design'],
