@@ -103,6 +103,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                             </p>
 
                             <div className="flex flex-wrap gap-3">
+                                {project.pageUrl && (
+                                    <Link href={project.pageUrl}>
+                                        <Button variant="default" className="gap-2">See the full page</Button>
+                                    </Link>
+                                )}
                                 {project.githubUrl && !project.isPrivate && (
                                     <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
                                         <Button variant="default" className="gap-2">

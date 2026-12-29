@@ -1,0 +1,59 @@
+{
+ "locks": [
+  {
+   "size": "L",
+   "ball_mm": 8.0,
+   "balls": 6,
+   "max_pull_before_ball_dents_N": 1965,
+   "max_pull_if_only_two_balls_touch_N": 655,
+   "worst_pull_in_use_N": 156,
+   "case": {
+    "tool_kg": 2.4,
+    "accel_m_s2": 15.0,
+    "centre_of_mass_mm": 120
+   },
+   "margin_all_balls": 12.6,
+   "margin_two_balls": 4.2,
+   "ball_stress_in_use_GPa": 2.6,
+   "stays_locked_with_no_power": true,
+   "taper_slope": 0.052,
+   "friction": 0.12,
+   "spring_N_per_mm": 1.9,
+   "spring_locked_N": 11.2,
+   "spring_released_N": 24.5,
+   "motor_torque_needed_mNm": 15.3,
+   "screw_turns": 10.0,
+   "release_seconds_at_700_rpm": 0.86
+  },
+  {
+   "size": "M",
+   "ball_mm": 6.0,
+   "balls": 6,
+   "max_pull_before_ball_dents_N": 1105,
+   "max_pull_if_only_two_balls_touch_N": 368,
+   "worst_pull_in_use_N": 30,
+   "case": {
+    "tool_kg": 0.6,
+    "accel_m_s2": 10.0,
+    "centre_of_mass_mm": 100
+   },
+   "margin_all_balls": 37.4,
+   "margin_two_balls": 12.5,
+   "ball_stress_in_use_GPa": 1.81,
+   "stays_locked_with_no_power": true,
+   "taper_slope": 0.052,
+   "friction": 0.12,
+   "spring_N_per_mm": 2.78,
+   "spring_locked_N": 16.4,
+   "spring_released_N": 35.9,
+   "motor_torque_needed_mNm": 22.4,
+   "screw_turns": 10.0,
+   "release_seconds_at_700_rpm": 0.86
+  }
+ ],
+ "screwdriver": {
+  "torque_Nm": 5.0,
+  "force_per_pin_N": 69.4,
+  "pin_shear_MPa": 2.5
+ }
+}
