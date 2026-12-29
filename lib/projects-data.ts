@@ -38,6 +38,44 @@ export interface Project {
 
 export const projects: Project[] = [
     {
+        id: 'trace',
+        slug: 'trace',
+        title: 'TRACE — An Adaptive Grip for Force Capture',
+        shortDescription: 'A reusable grip that molds around a charging handle, a key or a tool. Explore the mechanism in 3D and compare the forces of seating, hitting a rim and turning.',
+        fullDescription: 'TRACE is a handheld and robot-mounted design study for recording force, torque and motion during insertion tasks. Its interactive viewer pairs parametric CAD with two camera perspectives and synthetic force traces.',
+        thumbnail: '/trace/media/hero.png',
+        previewMedia: '/trace/media/robot.png',
+        videoUrl: '/trace/media/demo.mp4',
+        videoPoster: '/trace/media/shot0.webp',
+        detailImages: [
+            '/trace/media/hero.png',
+            '/trace/media/charge.png',
+            '/trace/media/robot.png',
+            '/trace/media/gap.png',
+            '/trace/media/pinentry.png',
+            '/trace/media/overview.png',
+        ],
+        type: ['Mechanical', 'Software'],
+        tags: ['Robotics', 'Granular Jamming', 'Force Sensing', 'Parametric CAD', '3D Visualization'],
+        date: '2026',
+        liveUrl: '/trace/',
+        githubUrl: 'https://github.com/ammarjmahmood/ammarjmahmood.github.io/tree/main/public/trace',
+        technicalStack: ['build123d CAD', 'Python', 'Three.js', 'JavaScript', 'Six-axis force and torque sensor'],
+        role: 'Mechanical Designer & Developer',
+        scope: 'Tool design, parametric CAD and interactive visualization',
+        relatedProjects: ['29', 'demo-driven-panda'],
+        sections: {
+            overview: `What changes when a key catches the edge of a slot instead of sliding in? A camera can show where the key is, but the load at the handle tells a different part of the story. I designed TRACE to explore how to capture both, whether a person or a robot guides the tool.
+
+In the live demo, seat the key before turning it. Then try the two locating pins. One leads the other by 6 mm, so the first can enter while the second is still misaligned.`,
+            mechanicalDesign: `Two sliding supports carry soft pouches filled with loose grains. With the pouches vented, the skins conform to the housing. Drawing out air stiffens the pads through granular jamming. A smaller pair grips the wide end of a key, leaving its blade exposed.
+
+A six-axis sensor sits between the grip and the handles or robot wrist. An adjustable side camera looks across the point of contact. A second camera on the bench gives an independent view of the approach.`,
+            softwareArchitecture: `I used build123d to generate the assemblies and Three.js to show the same geometry from each camera. The plots use synthetic examples to show how a straight push can create a moment at an offset wrist. You can also open a local force and torque CSV in the browser.`,
+            results: `All 20 STEP assemblies reopened as valid solids. I checked 24 key positions and 12 two-pin positions for geometric interference. These are CAD checks. The next physical tests would measure slip under axial load, rotation under torque and how the pads behave if vacuum is lost.`
+        }
+    },
+    {
         id: '38',
         slug: 'seeed-rebot-bimanual-pouring',
         title: 'Seeed Studio reBot — Bimanual Water Pouring Policy',

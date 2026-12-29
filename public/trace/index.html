@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="icon" href="/icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore TRACE in 3D. Mold granular pads around a tool, seat and turn a key, and compare force and torque during insertion.">
+<meta property="og:image" content="https://www.ammarjmahmood.me/trace/media/hero.png">
+<title>TRACE · Force and Motion Capture for Robot Tools</title>
+<style>
+@font-face{font-family:'Noto Sans';src:url(media/noto.woff2) format('woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+:root{--blue:#2a66c8;--gray:#f5f5f5;--rule:#dbdbdb;--ink:#363636;scroll-padding-top:24px;color-scheme:light}
+body{margin:0;font:16px/1.5 'Noto Sans',Arial,sans-serif;color:#4a4a4a}
+h1,h2,h3,figure,p,ol,ul{margin:0}
+h1,h2,h3,strong,th,b,summary{font-weight:600;color:var(--ink)}
+h1,h2{line-height:1.125;text-wrap:balance}h1{font-size:40px}h2{font-size:32px}h3,.credit{font-size:20px}h3{line-height:1.2}
+a,.textlink{color:var(--blue);text-decoration:none}a:hover,.textlink:hover{color:var(--ink);text-decoration:underline}
+header,section,footer>div{width:min(960px,100% - 48px);margin:auto}
+header{text-align:center;padding:48px 0}
+.credit{margin:24px 0}
+nav,.row,.toggles,.values{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+nav{justify-content:center;gap:8px}
+nav a{border-radius:100px;display:flex;gap:8px;align-items:center;padding:8px 24px;background:var(--ink);color:white}
+nav a:hover{color:white;background:#4a4a4a;text-decoration:none}
+svg{height:16px;width:16px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.85}
+.reel{position:relative}
+.films{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.films video{flex:1 0 300px;width:300px;height:auto;aspect-ratio:1.5;object-fit:cover;scroll-snap-align:start}
+button,select,input,.file{font:inherit;accent-color:var(--blue);cursor:pointer;color:inherit}
+button,.file,select{background:white;border:1px solid var(--rule);padding:0 8px}
+button:hover,.file:hover{color:var(--blue)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,.file:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#pause{position:absolute;bottom:8px;right:8px}
+.abstract,footer{background:var(--gray)}.abstract{padding:24px 0}.abstract h2{text-align:center}.abstract p{text-align:justify}
+main>section{margin:48px auto}
+section>*+*,.words>*+*{margin-top:24px}
+img{display:block;width:100%;height:auto;border-radius:10px}figcaption{margin-top:8px}
+.triad{display:grid;aspect-ratio:1.78;grid-template-rows:repeat(2,minmax(0,1fr));grid-template-columns:7fr 5fr;gap:8px}
+.triad>div{position:relative;min-height:0;min-width:0}
+.triad>div:first-child{grid-row:span 2}
+.triad img{height:100%;object-fit:cover;max-height:100%}
+.triad b{position:absolute;top:8px;left:8px;color:var(--blue);background:white;text-align:center;width:32px;line-height:32px;border-radius:50%}
+.beside{display:grid;grid-template-columns:1fr 2fr;gap:24px}
+.beside video{display:block;width:100%;height:auto;border-radius:10px}
+.tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--rule)}
+.tabs button,.tabs .file{border:1px solid transparent;padding:8px 16px;margin-bottom:-1px;background:transparent}
+.tabs [aria-pressed=true]{border-color:var(--rule) var(--rule) white;color:var(--blue);background:white}
+[hidden]{display:none!important}
+.viewer>*+*,details>*+*{margin-top:10px}
+.row{justify-content:space-between}
+.controls{display:grid;gap:12px}
+.controls label{display:flex;gap:8px;align-items:center}
+select{max-width:100%;padding:4px 8px}
+.range{display:flex;gap:12px;align-items:center;flex:1 1 240px}
+.range input{min-width:36px;flex:1}
+.range span{font-variant-numeric:tabular-nums;white-space:nowrap}
+#scene{width:100%;height:clamp(360px,54vw,608px);background:var(--gray);cursor:grab;border-radius:10px;overflow:hidden}
+#scene:active{cursor:grabbing}
+#desc{margin-top:16px}
+#photo{display:none}
+#photo,#scene canvas{width:100%;object-fit:contain}
+#hint,#count,#title,#source,.note{font-size:14px}
+#source{margin-top:12px;color:#4a4a4a}
+.plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.plots canvas{display:block;width:100%;height:216px;cursor:crosshair}
+.values{font-weight:600;font-size:14px;gap:8px 16px;font-variant-numeric:tabular-nums}
+#cursor{width:100%;margin:8px 0 0}
+#error{color:#991b1b}#error:empty{display:none}
+table{border-collapse:collapse;width:100%;text-align:left}
+td,th{vertical-align:top;padding:8px 8px 8px 0;border-bottom:1px solid var(--rule)}
+thead th{border-bottom-width:2px}
+td:first-child{width:26%}
+.scroll{overflow-x:auto}
+ol,ul{padding-left:24px}
+li+li{margin-top:6px}
+summary{cursor:pointer}
+footer{padding:48px 0}footer p+p{margin-top:16px}
+@media(max-width:768px){
+ h1{font-size:32px}h2{font-size:28px}
+ .beside,.plots{grid-template-columns:minmax(0,1fr)}
+ .abstract p{text-align:left}
+ .triad{aspect-ratio:auto;grid-template-rows:auto;grid-template-columns:1fr 1fr}.triad>div:first-child{grid-column:span 2;grid-row:auto}
+ .tabs button,.tabs .file{padding:8px 10px}
+ #scene{height:26rem}
+ .range{flex-basis:100%}
+ .toggles{gap:8px 16px}
+ nav a{padding:8px 17px}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{nav,.reel,.controls,#reset,.file{display:none}figure,.beside,tr{break-inside:avoid}}
+#profile{display:block;width:100%;height:285px;border-radius:10px;background:#f5f5f5;stroke:none}
+#states button{padding:7px 11px}
+#profile text{fill:#374349;font:5.6px 'Noto Sans',sans-serif;text-anchor:middle}
+#sectionText{min-height:3em}
+</style>
+<header id="top">
+<h1>TRACE — An Adaptive Grip for Force Capture</h1>
+<div class="credit"><p><a href="/#projects">Ammar J Mahmood</a></p><p>Handheld and robot-mounted · Design study</p></div>
+<nav aria-label="Project resources">
+<a href="#custom"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Soft pads</a>
+<a href="#hardware"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>3D model</a>
+<a href="#signals"><svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Force data</a>
+<a href="#files"><svg viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>Code &amp; CAD</a>
+</nav></header>
+<main>
+<div class="reel">
+<div class="films" tabindex="0" role="group" aria-label="Five short CAD animations of TRACE"><video preload="metadata" playsinline muted loop width="600" height="400" aria-label="Key seating and turning in a slotted cylinder" poster="media/shot5.webp" src="media/shot5.mp4"></video><video preload="metadata" playsinline muted loop width="600" height="400" aria-label="Wide trigger handle in the adaptive grip" poster="media/shot0.webp" src="media/shot0.mp4"></video><video preload="metadata" playsinline muted loop width="600" height="400" aria-label="Exploded robot wrist assembly" poster="media/shot2.webp" src="media/shot2.mp4"></video><video preload="metadata" playsinline muted loop width="600" height="400" aria-label="Staggered pins entering two bores" poster="media/shot6.webp" src="media/shot6.mp4"></video><video preload="metadata" playsinline muted loop width="600" height="400" aria-label="Charging handle from the bench" poster="media/shot3.webp" src="media/shot3.mp4"></video></div>
+<button id="pause">Pause</button>
+</div>
+<div class="abstract"><section>
+<h2>Abstract</h2>
+<p>Sliding a key into a lock, aligning a connector and turning a fastener all involve forces that a video alone cannot show. TRACE is a proposed tool holder that pairs two camera views with a six-axis force and torque sensor. A pair of grain-filled pads molds around the object. Drawing air out stiffens the pads. Letting air back in resets them for the next shape. The working end and cable stay attached. The operator can guide it by hand or replace the handles with a robot wrist. This page shows CAD models and synthetic force examples. The hardware has yet to be tested.</p>
+</section></div>
+<section id="about">
+<h2>TRACE</h2>
+<figure><div class="triad">
+<div><img id="study" src="media/hero.png" alt="Broad trigger handle between two moldable pads"><b>A</b></div>
+<div><img src="media/robot.png" alt="Exploded assembly with the Robot wrist adapter"><b>B</b></div>
+<div><img src="media/overview.png" alt="Handheld tool beside a separate camera stand and a sectioned test block"><b>C</b></div>
+</div><figcaption><strong>A</strong> Handheld with a wide charging handle. <strong>B</strong> A manual driver with the shoes and pads separated. <strong>C</strong> A charging handle and the bench camera.</figcaption></figure>
+<p>The handles and the robot wrist attach to the back of the sensor. The tool and side camera attach to the front. A push on the tool has to pass through the sensor, so the operator holds only the handles. A tight cable or a bracket joining the two sides could change the reading.</p>
+</section>
+<section id="custom">
+<h2>How the pads change shape</h2>
+<p>Start with two sealed silicone pouches, each partly filled with dry polymer grains. Slide their supports along the rail to set the width. As the skins touch the housing, the grains move around its curves. A pump draws air out of the pouches and the grains jam together. The object itself needs no vacuum seal.</p>
+<div class="beside"><div class="words">
+<label>Object cross section<br><select id="shape"><option value="charge">Curved charging handle</option><option value="wide">Wide trigger handle</option><option value="probe">Round probe</option><option value="lock">Flat key bow</option></select></label>
+<div class="tabs" id="states"><button id="vent">Open</button><button id="form">Mold</button><button id="jam">Stiffen</button></div>
+<p id="stepText" aria-live="polite"></p>
+<a href="#hardware" data-tip="charge" id="fitLink">See this object in 3D</a>
+</div><figure><svg id="profile" viewBox="-104 -48 208 96" role="img" aria-label="Cross section of grain-filled pouches conforming around an object"></svg><figcaption id="sectionText"></figcaption></figure></div>
+<p>The <a href="https://arxiv.org/abs/1009.4444">granular jamming principle</a> has been demonstrated in grippers. TRACE’s two-pad design still needs a slip test. A smooth shaft can slide or twist even when the pads feel hard. Mark the body against the supports and check for movement before trusting a force reading.</p>
+</section>
+<section>
+<h2>Inserting parts by feel</h2>
+<div class="beside"><div class="words"><h3>A key and a lock</h3><p>Two small granular pads hold the wide end of the key, called the bow. The blade stays exposed. Watch the key slide into a plain training cylinder, then turn around its own axis. A twist around the wrist would swing the key sideways.</p><a href="#hardware" data-tip="lock">Try the key in 3D</a></div>
+<figure><video controls preload="none" playsinline muted loop width="600" height="400" aria-label="Key seating and turning in a slotted cylinder" poster="media/shot5.webp" src="media/shot5.mp4"></video><figcaption>30 mm of insertion followed by a 60° turn. The cylinder has a slot and no internal lock mechanism.</figcaption></figure></div>
+<div class="beside"><div class="words"><h3>Two locating pins</h3><p>The longer pin starts the alignment. After another 6 mm the shorter pin reaches the second hole. A small rotation around the first pin can make the second miss.</p><a href="#hardware" data-tip="pins">Inspect the pin spacing</a></div>
+<figure><video controls preload="none" playsinline muted loop width="600" height="400" aria-label="Staggered pins entering two bores" poster="media/shot6.webp" src="media/shot6.mp4"></video><figcaption>Two pins with different diameters and a 32 mm center distance. The entrance to each bore has a chamfer.</figcaption></figure></div>
+<h3>A charging handle in use</h3>
+<p>The holder wraps around the complete charging handle. This generic mockup has a curved grip, an inert nose and a short length of cable. The plug face is integral to the handle. The mating block is an inert bench fixture.</p>
+<div class="beside"><div class="words"><h3>From the side</h3><p>The adjustable camera looks across the end of the tool. Watch the gap between the plug and the rim close. Changing the head changes where the camera points.</p></div>
+<figure><video controls preload="none" playsinline muted loop width="600" height="400" aria-label="Charging handle from the side" poster="media/shot1.webp" src="media/shot1.mp4"></video><figcaption>The plug approaching the opening in the test block.</figcaption></figure></div>
+<div class="beside"><div class="words"><h3>From the bench</h3><p>A second camera stays beside the fixture. This view shows how the operator approaches the opening and backs away. A separate depth gauge would confirm how far the plug went in.</p></div>
+<figure><video controls preload="none" playsinline muted loop width="600" height="400" aria-label="Charging handle from the bench" poster="media/shot3.webp" src="media/shot3.mp4"></video><figcaption>The opposite view of the same insertion path. Both views are CAD animations.</figcaption></figure></div>
+</section>
+<section id="hardware">
+<h2>Take it apart</h2>
+<p>Select Close-up, seat the key, then turn it. Drag in Orbit to rotate the model. Choose a pad state to see the shoes open or the pads take shape. Select the wide handle to check the space above its release button. To follow an insertion, show the test block, choose a lens and change the engagement.</p>
+<div class="viewer">
+<div class="controls"><div class="tabs"><button id="hand" aria-pressed="true">Handheld</button><button id="arm" aria-pressed="false">Robot wrist</button></div>
+<div class="row"><select id="tip" aria-label="Object or tool"><option value="lock" selected>Key and cylinder</option><option value="pins">Two locating pins</option><option value="charge">Charging handle</option><option value="wide">Wide trigger handle</option><option value="key">Wiring harness</option><option value="probe">Contact probe</option><option value="press">Press pad</option><option value="roller">Gasket roller</option><option value="pull">Latch hook</option><option value="torque">Manual driver</option></select>
+<div class="tabs"><button id="orbit">Orbit</button><button id="closeup">Close-up</button><button id="side">Side lens</button><button id="bench">Bench lens</button></div></div></div>
+<div id="scene" aria-label="Interactive TRACE assembly"><p id="loading" style="padding:24px">Loading the 3D model…</p></div><img id="photo" alt="TRACE with test block and external camera">
+<div class="row"><span id="title"></span><span id="hint"></span><span id="count"></span></div>
+<div class="controls">
+<div class="row"><label id="shellLabel">Pad state<select id="release"><option value="100">Open · vented</option><option value="50">Formed · soft</option><option value="0" selected>Stiffened · vacuum</option></select></label><label id="soloLabel"><input type="checkbox" id="solo"> Show object alone</label></div>
+<div class="row"><label class="range">Exploded view<input id="explode" type="range" value="0"><span id="ex"></span></label><button id="reset">Reset view</button></div>
+<div class="row"><label class="range">Side camera yaw<input id="tilt" type="range" min="-15" max="15" value="0"><span id="ang"></span></label><label><input id="stand" type="checkbox"> Show external camera</label></div>
+<div class="toggles"><label id="fitLabel"><input id="fixture" type="checkbox" checked> Show test block</label><label id="cutLabel" hidden><input type="checkbox" id="cut"> Section through block</label></div>
+<label class="range" id="depthLabel" hidden>Engagement<input id="depth" type="range" min="-45" max="42" step=".1" value="-23"><span id="de"></span></label>
+<div class="row"><button id="seatKey">Seat key</button><label id="turnLabel" class="range">Turn key<input type="range" min="0" max="60" value="0" id="angle"><span id="turnValue"></span></label></div>
+</div><p id="desc"></p></div>
+</section>
+<section id="guide">
+<h2>Choosing a tool</h2>
+<p>Six housings share the standard pad concept. The key uses smaller pads to keep its blade clear. For tasks that need a pad, roller or hook, the complete holder comes off and the tool bolts to the output face. Choose a tool name to see it in 3D.</p>
+<div class="scroll"><table><thead><tr><th>Object or tool</th><th>Example task</th><th>What to compare</th></tr></thead><tbody>
+<tr><td><a href="#hardware" data-tip="lock">Flat key</a></td><td>Seat and turn</td><td>Axial load followed by twist</td></tr>
+<tr><td><a href="#hardware" data-tip="pins">Locating pins</a></td><td>Align two bores</td><td>First and second engagement</td></tr>
+<tr><td><a href="#hardware" data-tip="charge">Charging handle</a></td><td>Insert a charging handle</td><td>Side force as the plug enters</td></tr>
+<tr><td><a href="#hardware" data-tip="wide">Wide trigger handle</a></td><td>Fit around a release</td><td>Button travel and cable clearance</td></tr>
+<tr><td><a href="#hardware" data-tip="key">Wiring harness</a></td><td>Line up a rib and slot</td><td>Corner strike and clean entry</td></tr>
+<tr><td><a href="#hardware" data-tip="probe">Contact probe</a></td><td>Find a recessed edge</td><td>Position at first contact</td></tr>
+<tr><td><a href="#hardware" data-tip="press">Press pad</a></td><td>Push a button</td><td>Peak force and return travel</td></tr>
+<tr><td><a href="#hardware" data-tip="roller">Roller</a></td><td>Seat a gasket</td><td>Downward force and drag</td></tr>
+<tr><td><a href="#hardware" data-tip="pull">Hook</a></td><td>Open a latch</td><td>Force at release</td></tr>
+<tr><td><a href="#hardware" data-tip="torque">Manual driver</a></td><td>Turn a fastener by hand</td><td>Torque at each angle</td></tr>
+</tbody></table></div>
+</section>
+<section id="signals">
+<h2>Force and torque by task</h2>
+<p>Even a straight push produces a turning moment when the plug sits below the sensor. With a 105 mm offset, a 10 N push produces 1.05 N·m at the wrist. Switch the reference point to the tip to see how much of that moment comes from the offset.</p>
+<div class="tabs"><button id="keyturn">Key turn</button><button id="seat" aria-pressed="false">Clean seat</button><button id="rim">Rim contact</button><button id="turn">Turn a fastener</button><button id="pull">Pull a latch</button><label class="file" for="csv" tabindex="0">Open CSV</label><input type="file" accept=".csv" id="csv" hidden></div>
+<p id="source"></p><p id="note"></p><p id="error" role="alert"></p>
+<div class="plots"><div><h3>Force (N)</h3><canvas id="force"></canvas><div class="values" id="fval"></div></div><div><h3>Moment (N·m)</h3><canvas id="moment"></canvas><div class="values" id="mval"></div></div></div>
+<div class="row"><span id="clock"></span><label><input type="checkbox" id="shift"> Shift moments to the contact point</label></div>
+<input type="range" id="cursor" min="0" value="0" aria-label="Sample time">
+<p class="note">CSV files stay in this browser. Use numeric <code>t, fx, fy, fz, mx, my, mz</code> columns in seconds, N and N·m. The plots show imported values in their original frame. The shift applies only to the examples. The example curves run independently of the 3D view.</p>
+</section>
+<section>
+<h2>What has been checked</h2>
+<p>All 20 STEP assemblies reopened as valid solids. The static checks found no overlapping parts at the default camera angles, including the insertion heads seated in their blocks. Separate checks sampled 24 key positions and 12 two-pin positions.</p>
+<h3>What still needs testing</h3>
+<ul><li>The wide handle takes up about 35% of each pad’s original volume in the model. A real pouch needs room for the displaced grains. The next bench test should compare extra folds in the skin with wider spacing between the supports.</li><li>The output plate uses an illustrative 48 mm bolt circle. The rear adapter, sensor and cameras are placeholders.</li><li>The pouch seals, fill, vacuum circuit, retention, wiring and fasteners need detailed design. The models have no load rating. Use inert test objects and fixtures only.</li><li>Bench tests must establish the effects of gravity, cable routing and sensor drift. A force peak alone cannot confirm seating.</li></ul>
+</section>
+<section id="files">
+<h2>Code and CAD</h2>
+<p><a download="TRACE-04-hardware.zip" id="pack" href="TRACE-04-hardware.zip">Download the hardware files</a> for the ten configurations, both mounts and the bench camera. The ZIP includes the STEP assemblies, motion checks and mockup meshes, parametric model, parts list and Python wrench utility.</p>
+<p><a download="TRACE-guide.md" href="README.md">Design and calibration guide</a> · <a download="TRACE-parts.csv" href="parts.csv">Parts list</a> · <a download="TRACE-checks.json" href="cad/verification.json">Model checks</a></p>
+</section>
+</main>
+<footer><div><p>TRACE 04 is a mechanical design study for force capture. The models use <a href="https://build123d.readthedocs.io/">build123d</a> and the browser viewer uses <a href="https://threejs.org/">Three.js</a>. Project page inspired by <a href="https://olga.hronk.ca/">OLGA</a>.</p><p><a href="/projects/trace/">Back to the portfolio</a> · <a href="#top">Back to the top</a> · <a download="licenses.txt" href="licenses.txt">Software and font licenses</a></p></div></footer>
+
+<script type="module" src="app.js"></script></html>

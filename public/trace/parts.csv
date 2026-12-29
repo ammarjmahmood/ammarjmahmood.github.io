@@ -1,0 +1,21 @@
+Subsystem,Quantity,Design intent,Resolve before procurement
+Input,1 set,Two grips plus yoke or rear wrist adapter,Measure input pattern and cable exits
+F/T,1,Six-axis force and torque transducer,Identify exact model drawing range overload origin and handheld interface
+Recorder,1,Host with vendor reader and timestamped acquisition,Confirm independent data path and synchronization
+Operator,2,Mark and capture switches,Select switches and route leads upstream
+Output,1 per configuration,B1 bridge or direct D0 plate,Verify dowels threads plate stiffness and retention
+Side vision,1,Close-focus camera with lockable swivel and removable rail,Confirm optics housing hardware and cable loop
+Bench vision,1,Independent camera post and base,Check clamp field of view and clearance
+Registration,1 set,Rigid tool markers and fixture board,Measure and calibrate both views
+Sliding shoes,2,Two locking screws per shoe in slotted bridge,Develop guides and fixings against rotation and pull
+Membrane,2 per size,High-tear silicone or flexible TPU with slack sides,Test sealed seams surface friction tear and creep
+Fill,2 measured batches,Dry rounded polymer grains,Screen grain size and distribution against slip and release
+Filter,2,Distributed backing filter at each port,Prevent particle ingestion and flow blockage
+Vacuum supply,1,Offboard regulated source with gauge and flexible hoses,Check leak rate pressure limits and hose bias
+Pressure measurement,2,Independent transducers at pouches,Log with timestamps and fault state
+Isolation and venting,2 sets,Independent vent and isolation on each side,Verify loss of pressure behavior and controlled release
+Retention,1 per object,Catch fixture and output-side positive stop if required,Validate axial and torsional retention separately
+Donor objects,1 per test,Intact handle key harness probe dowel pair or driver,Confirm dimensions routing access mass and center of gravity
+Fixtures,1 per test,Inert port keyed block slotted cylinder twin bore or touch reference,Verify geometry and independent depth measurement
+Centered tools,3,Press pad roller and pull hook,Develop body joints axle retention and working surfaces
+Reference equipment,1 set,Independent depth force and angle references,Check range accuracy and time sync
